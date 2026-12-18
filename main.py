@@ -1,6 +1,7 @@
 """LateAgain: write one App Store description to /output/entry.txt.
 
-Deterministic, standard library only, no network or model calls.
+Deterministic, standard library only, no network, clock, or model calls.
+Output is a fixed 452-character text, inside the 1-500 character gate.
 The listing pitches an excuse-generator app and embeds one
 93-character late-to-work excuse as its sample line.
 """
@@ -22,6 +23,7 @@ def main() -> None:
     output_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
+    # newline="\n" keeps the bytes identical on every platform/run.
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(TEXT)
 
